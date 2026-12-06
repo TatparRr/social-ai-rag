@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Social AI - RAG Agent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span>Social AI</span>
+        </div>
+
+        <button class="new-chat" id="newChat">
+          <span class="plus">+</span>
+          <span>New conversation</span>
+          <span class="shortcut">⌘ K</span>
+        </button>
+
+        <nav class="history" aria-label="Conversation history">
+          <p class="history-label">Today</p>
+          <button class="history-item active"><span>RAG system overview</span><b>•••</b></button>
+          <button class="history-item"><span>PDF document analysis</span><b>•••</b></button>
+          <button class="history-item"><span>Vector database setup</span><b>•••</b></button>
+
+          <p class="history-label">Previous 7 days</p>
+          <button class="history-item"><span>LangChain architecture</span><b>•••</b></button>
+          <button class="history-item"><span>AI chatbot comparison</span><b>•••</b></button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button class="profile">
+            <span class="avatar">TD</span>
+            <span class="profile-copy">
+              <strong>Tatpar Ramawat</strong>
+              <small>Free plan</small>
+            </span>
+            <span class="chevron">⌃</span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="chat">
+        <header class="topbar">
+          <div class="model-select">
+            <span class="model-dot"></span>
+            <strong>Social AI RAG</strong>
+            <span class="chevron-down">⌄</span>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" title="Search">⌕</button>
+            <button class="icon-button" title="Share">↗</button>
+            <button class="icon-button" title="More">•••</button>
+          </div>
+        </header>
+
+        <section class="conversation" id="conversation">
+          <div class="welcome">
+            <div class="welcome-mark" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <h1>How can I help you today?</h1>
+          </div>
+
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" data-prompt="Summarize my uploaded document">
+              <span class="suggestion-icon">▤</span>
+              <span><strong>Summarize a document</strong><small>Get the key points from your PDF</small></span>
+            </button>
+            <button class="suggestion" data-prompt="Explain Retrieval-Augmented Generation">
+              <span class="suggestion-icon">◎</span>
+              <span><strong>Explain a concept</strong><small>Break down RAG architecture</small></span>
+            </button>
+            <button class="suggestion" data-prompt="Search the latest AI research">
+              <span class="suggestion-icon">⌕</span>
+              <span><strong>Search the web</strong><small>Find recent and reliable sources</small></span>
+            </button>
+          </div>
+        </section>
+
+        <footer class="composer-wrap">
+          <div class="source-strip" id="sourceStrip">
+            <button class="source-chip">
+              <span class="pdf-icon">PDF</span>
+              <span>
+                <strong>Social AI RAG Agent.pdf</strong>
+                <small>2.4 MB</small>
+              </span>
+              <span class="remove-source" id="removeSource">×</span>
+            </button>
+          </div>
+
+          <form class="composer" id="composer">
+            <textarea id="messageInput" rows="1" placeholder="Ask anything..." aria-label="Message"></textarea>
+            <div class="composer-tools">
+              <div class="left-tools">
+                <button type="button" class="tool-button" id="attachButton" title="Attach PDF">＋</button>
+                <button type="button" class="tool-button web-toggle" id="webToggle" title="Search the web">
+                  <span>◎</span> Search
+                </button>
+              </div>
+              <button type="submit" class="send-button" id="sendButton" aria-label="Send message">↑</button>
+            </div>
+          </form>
+          <input type="file" id="fileInput" accept=".pdf" hidden>
+          <p class="disclaimer">Social AI can make mistakes. Check important information.</p>
+        </footer>
+      </main>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
